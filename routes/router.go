@@ -1,6 +1,8 @@
 package routes
 
 import (
+	"os"
+
 	atividadeController "scale_backend/controller/atividade"
 	controller "scale_backend/controller/member"
 	scaleController "scale_backend/controller/scale"
@@ -37,5 +39,9 @@ func Init() {
 	app.Put("/atividades/:id", atividadeController.UpdateAtividade)
 	app.Delete("/atividades/:id", atividadeController.DeleteAtividade)
 
-	app.Listen(":4044")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "4044"
+	}
+	app.Listen(":" + port)
 }
